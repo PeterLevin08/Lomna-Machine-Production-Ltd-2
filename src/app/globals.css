@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ── Tailwind v4 theme mapping ─────────────────────────────── */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-blueprint: var(--blueprint);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --animate-accordion-down: accordion-down 0.3s ease-out;
+  --animate-accordion-up: accordion-up 0.3s ease-out;
+}
+
+@keyframes accordion-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+
+/* ── Blueprint — technical blueprint-blue palette (light) ──── */
+:root {
+  --radius: 0.25rem;
+  --radius-btn: 0.25rem;
+
+  --font-display: var(--font-space);
+  --font-sans: var(--font-plex);
+  --font-mono: var(--font-plexmono);
+
+  --background: #f2f5f9; /* porcelain */
+  --foreground: #0f1a2b; /* navy ink */
+
+  --card: #ffffff;
+  --card-foreground: #0f1a2b;
+  --popover: #ffffff;
+  --popover-foreground: #0f1a2b;
+
+  --primary: #1e6fd9; /* blueprint blue */
+  --primary-foreground: #ffffff;
+
+  --secondary: #e6ecf3;
+  --secondary-foreground: #16324f;
+
+  --muted: #e6ecf3;
+  --muted-foreground: #55637a;
+
+  --accent: #e2ecf9;
+  --accent-foreground: #175bb5;
+
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+
+  --border: #dce3ec;
+  --input: #d5deea;
+  --ring: #1e6fd9;
+
+  --navy: #0e1a2c; /* deep navy for dark sections */
+  --navy-foreground: #d6e2f0;
+  --blueprint: #1e6fd9;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 22%, transparent);
+    color: var(--navy);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Monospaced technical label (eyebrows, tags) */
+  .label-mono {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  /* Faint engineering-drawing grid */
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--foreground) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--foreground) 5%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .blueprint-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Thread-pitch texture — the owner's craft as ambient background.
+     Fine horizontal grooves like a machined thread. */
+  .thread-grooves {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--foreground) 5%, transparent) 0 1.5px,
+      transparent 1.5px 9px
+    );
+  }
+  .thread-grooves-dark {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.05) 0 1.5px,
+      transparent 1.5px 9px
+    );
+  }
+  /* Fade the grooves in from one edge so they read as texture, not stripes. */
+  .thread-grooves-fade {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%);
+    mask-image: linear-gradient(90deg, transparent, #000 55%);
+  }
+}
